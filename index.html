@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍕 Pizza Garden Bhakkar | Premium Pizza Delivery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ff6b35;
+            --secondary-color: #f7931e;
+            --dark-bg: #1a1a1a;
+            --light-text: #ffffff;
+            --accent-green: #2ecc71;
+            --accent-gold: #f39c12;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #2d2d2d 100%);
+            color: var(--light-text);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(255, 107, 53, 0.5); }
+            50% { text-shadow: 0 0 40px rgba(255, 107, 53, 0.8); }
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Scene Container */
+        #scene-container {
+            width: 100%;
+            height: 100vh;
+            perspective: 1000px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-top: 60px;
+        }
+
+        .cube {
+            width: 400px;
+            height: 400px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: spin 20s infinite linear;
+        }
+
+        @keyframes spin {
+            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px solid var(--primary-color);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            opacity: 0.9;
+        }
+
+        .cube-face:hover {
+            opacity: 1;
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--primary-color);
+        }
+
+        .front {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.3), rgba(247, 147, 30, 0.3));
+            transform: rotateY(0deg) translateZ(200px);
+        }
+
+        .back {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.3), rgba(243, 156, 18, 0.3));
+            transform: rotateY(180deg) translateZ(200px);
+        }
+
+        .right {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.3), rgba(243, 156, 18, 0.3));
+            transform: rotateY(90deg) translateZ(200px);
+        }
+
+        .left {
+            background: linear-gradient(135deg, rgba(247, 147, 30, 0.3), rgba(46, 204, 113, 0.3));
+            transform: rotateY(-90deg) translateZ(200px);
+        }
+
+        .top {
+            background: linear-gradient(135deg, rgba(243, 156, 18, 0.3), rgba(255, 107, 53, 0.3));
+            transform: rotateX(90deg) translateZ(200px);
+        }
+
+        .bottom {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.3), rgba(247, 147, 30, 0.3));
+            transform: rotateX(-90deg) translateZ(200px);
+        }
+
+        .cube-face-content {
+            text-align: center;
+            z-index: 10;
+        }
+
+        .cube-face-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+
+        .cube-face-description {
+            font-size: 1rem;
+            color: var(--light-text);
+            margin-top: 1rem;
+            opacity: 0.9;
+        }
+
+        .emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Pause animation on hover */
+        #scene-container:hover .cube {
+            animation-play-state: paused;
+        }
+
+        /* Info Section */
+        .info-section {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: var(--light-text);
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .cube, .cube-face {
+                width: 300px;
+                height: 300px;
+            }
+
+            .cube-face {
+                font-size: 20px;
+            }
+
+            .cube-face-title {
+                font-size: 1.8rem;
+            }
+
+            .emoji {
+                font-size: 3rem;
+            }
+        }
+
+        /* Floating particles background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .call-to-action {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+            z-index: 100;
+        }
+
+        .call-to-action:hover {
+            transform: translateX(-50%) scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.5);
+        }
+
+        .call-to-action:active {
+            transform: translateX(-50%) scale(0.95);
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <nav>
+        <div class="logo">🍕 Pizza Garden Bhakkar</div>
+        <ul>
+            <li><a href="#menu" onclick="navigateTo('menu')">Menu</a></li>
+            <li><a href="#home" onclick="navigateTo('home')">Home</a></li>
+            <li><a href="#about" onclick="navigateTo('about')">About</a></li>
+            <li><a href="#contact" onclick="navigateTo('contact')">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div id="scene-container">
+        <div class="cube" id="cube">
+            <div class="cube-face front">
+                <div class="cube-face-content">
+                    <div class="emoji">🍕</div>
+                    <div class="cube-face-title">MENU</div>
+                    <div class="cube-face-description">Explore Our Delicious Pizzas</div>
+                </div>
+            </div>
+
+            <div class="cube-face back">
+                <div class="cube-face-content">
+                    <div class="emoji">📞</div>
+                    <div class="cube-face-title">CONTACT</div>
+                    <div class="cube-face-description">Get In Touch With Us</div>
+                </div>
+            </div>
+
+            <div class="cube-face right">
+                <div class="cube-face-content">
+                    <div class="emoji">🏠</div>
+                    <div class="cube-face-title">HOME</div>
+                    <div class="cube-face-description">Welcome to Pizza Paradise</div>
+                </div>
+            </div>
+
+            <div class="cube-face left">
+                <div class="cube-face-content">
+                    <div class="emoji">ℹ️</div>
+                    <div class="cube-face-title">ABOUT</div>
+                    <div class="cube-face-description">Our Story & Mission</div>
+                </div>
+            </div>
+
+            <div class="cube-face top">
+                <div class="cube-face-content">
+                    <div class="emoji">⭐</div>
+                    <div class="cube-face-title">SPECIAL</div>
+                    <div class="cube-face-description">Limited Time Offers</div>
+                </div>
+            </div>
+
+            <div class="cube-face bottom">
+                <div class="cube-face-content">
+                    <div class="emoji">🎉</div>
+                    <div class="cube-face-title">REWARDS</div>
+                    <div class="cube-face-description">Join Our Loyalty Program</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="call-to-action" onclick="orderNow()">🛍️ ORDER NOW</button>
+
+        <div class="info-section">
+            <p>💡 Hover over the cube to pause • Click a side to navigate</p>
+        </div>
+    </div>
+
+    <script>
+        // Generate floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 4 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = ['#ff6b35', '#f7931e', '#2ecc71', '#f39c12'][Math.floor(Math.random() * 4)];
+                particle.style.borderRadius = '50%';
+                particle.style.opacity = Math.random() * 0.5 + 0.2;
+                particle.style.animation = `float ${Math.random() * 20 + 10}s infinite linear`;
+                container.appendChild(particle);
+            }
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0% { transform: translateY(0) translateX(0); opacity: 0; }
+                10% { opacity: 0.5; }
+                90% { opacity: 0.5; }
+                100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        createParticles();
+
+        // Navigation function
+        function navigateTo(page) {
+            const cube = document.getElementById('cube');
+            const rotations = {
+                menu: 'rotateX(0deg) rotateY(0deg)',
+                home: 'rotateX(0deg) rotateY(-90deg)',
+                about: 'rotateX(0deg) rotateY(90deg)',
+                contact: 'rotateX(0deg) rotateY(180deg)',
+                special: 'rotateX(-90deg) rotateY(0deg)',
+                rewards: 'rotateX(90deg) rotateY(0deg)'
+            };
+            
+            if (rotations[page]) {
+                cube.style.animation = 'none';
+                cube.style.transform = rotations[page];
+                setTimeout(() => {
+                    cube.style.animation = 'spin 20s infinite linear';
+                }, 3000);
+            }
+        }
+
+        // Order now function
+        function orderNow() {
+            alert('🍕 Thank you for choosing Pizza Garden Bhakkar!\n\nOrder system coming soon!\nCall us: +91 XXXX-XXXX-XXXX');
+        }
+
+        // Add click listeners to cube faces
+        document.querySelectorAll('.cube-face').forEach((face, index) => {
+            face.addEventListener('click', () => {
+                const pages = ['menu', 'contact', 'home', 'about', 'special', 'rewards'];
+                navigateTo(pages[index]);
+            });
+        });
+    </script>
+</body>
+</html>
